@@ -15,7 +15,6 @@ return {
 			},
 			config = function(_, opts)
 				require("render-markdown").setup(opts)
-				--Automatically enable render-markdown when opening a markdown file
 				require("render-markdown").enable()
 			end,
 		},

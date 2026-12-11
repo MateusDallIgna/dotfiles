@@ -1,6 +1,6 @@
 return {
 	"lewis6991/gitsigns.nvim",
-	event = { "BufReadPre", "BufNewFile" }, -- Loads only when opening a file
+	event = { "BufReadPre", "BufNewFile" },
 	config = function()
 		require("gitsigns").setup({
 			signs = {
@@ -11,14 +11,12 @@ return {
 				changedelete = { text = "▎" },
 				untracked = { text = "▎" },
 			},
-			-- Highlights the line number instead of the sign column (optional)
 			numhl = false,
-			-- Toggles word diff in the buffer (optional)
 			word_diff = false,
-			current_line_blame = true, -- Shows who edited the line (like VS Code GitLens)
+			current_line_blame = true,
 			current_line_blame_opts = {
 				virt_text = true,
-				virt_text_pos = "eol", -- 'eol' | 'overlay' | 'right_align'
+				virt_text_pos = "eol",
 				delay = 500,
 				ignore_whitespace = false,
 			},

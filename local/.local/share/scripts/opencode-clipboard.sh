@@ -1,7 +1,7 @@
 #!/bin/bash
-# Clipboard -> OpenCode. Modo invisível: sem janela, sem notificação, sem foco.
-# Atalho: SUPER+O (hyprland). Resposta vai pro clipboard e pro ~/Documentos/<slug>.txt
-# Debug: OPENCODE_CLIPBOARD_DEBUG=1 -> log em /tmp/opencode-clipboard.log
+# Clipboard -> OpenCode. Invisible mode: no window, no notification, no focus.
+# Shortcut: SUPER+O (Hyprland). The answer goes to the clipboard and to ~/Documents/<slug>.txt
+# Debug: OPENCODE_CLIPBOARD_DEBUG=1 -> log at /tmp/opencode-clipboard.log
 
 set -u
 
@@ -9,12 +9,12 @@ export PATH="/usr/local/bin:/usr/bin:/bin:$HOME/.local/bin"
 
 LOCK="/tmp/opencode-clipboard.lock"
 LOG="/tmp/opencode-clipboard.log"
-export TIMEOUT=600 # segundos max por execução
+export TIMEOUT=600 # max seconds per run
 
-# Modelo: vazio = padrão do opencode. Ex.: "opencode/mimo-v2.6-flash-free"
+# Model: empty = OpenCode default. E.g.: "opencode/mimo-v2.6-flash-free"
 MODEL=""
 
-# Pasta de saída (pt_BR vs en_US)
+# Output directory (pt_BR vs en_US)
 if [ -d "$HOME/Documentos" ]; then
     OUT_DIR="$HOME/Documentos"
 elif [ -d "$HOME/Documents" ]; then
@@ -29,12 +29,12 @@ log() {
         printf '%s %s\n' "$(date '+%H:%M:%S')" "$*" >>"$LOG"
 }
 
-# --- lê o clipboard de forma síncrona (antes de alguém copiar outra coisa) ---
+# --- read the clipboard synchronously (before someone copies something else) ---
 CONTENT="$(wl-paste --type text --no-newline 2>/dev/null)" || true
-# vazio ou só espaço -> sai em silêncio
+# empty or whitespace only -> exit silently
 [ -z "${CONTENT//[[:space:]]/}" ] && exit 0
 
-# --- slug do arquivo: 1a linha, ascii, lowercase, hífens ---
+# --- file slug: first line, ascii, lowercase, hyphens ---
 slug="$(printf '%s' "$CONTENT" | head -n1 | head -c 80 |
     iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null |
     tr '[:upper:]' '[:lower:]' |
@@ -42,7 +42,7 @@ slug="$(printf '%s' "$CONTENT" | head -n1 | head -c 80 |
     cut -c1-50)"
 [ -z "$slug" ] && slug="questao-$(date +%s)"
 
-# --- solta o trabalho pesado em background e sai na hora ---
+# --- offload the heavy work to the background and exit right away ---
 nohup bash -s -- "$CONTENT" "$slug" "$OUT_DIR" "$MODEL" "$LOCK" "$LOG" >/dev/null 2>&1 <<'WORKER' &
 content="$1"
 slug="$2"
@@ -53,9 +53,9 @@ logf="$6"
 
 wlog() { [ "${OPENCODE_CLIPBOARD_DEBUG:-0}" = "1" ] && printf '%s %s\n' "$(date '+%H:%M:%S')" "$*" >>"$logf"; }
 
-wlog "worker iniciado (pid $$)"
+wlog "worker started (pid $$)"
 
-# serializa: apertar 2x rápido não embaralha
+# serialize: pressing twice quickly does not scramble
 exec 9>"$lock" || exit 1
 flock 9 || exit 1
 
@@ -65,17 +65,17 @@ trap 'rm -rf "$tmp"' EXIT
 printf '%s' "$content" >"$tmp/input.txt"
 
 read -r -d '' prompt <<'PROMPT' || true
-Você é um resolvedor automático acionado por um atalho de teclado. Analise o conteúdo do arquivo anexado.
+You are an automatic assistant triggered by a keyboard shortcut. Read the attached file and answer its content directly.
 
-Se for uma QUESTÃO/PROBLEMA de programação (exercício, enunciado, desafio, código com bug):
-- Resolva por completo, com uma seção por linguagem contendo o código final: C, C++, Python, Java e Haskell.
-- MUITO IMPORTANTE sobre o código: prefira simplicidade, legibilidade e idiomacidade. NÃO faça otimização prematura nem use truques obscuros ou específicos de cada linguagem para ganhar performance (macros malucas, casting cru, operadores bit a bit, unrolling, assembly inline, APIs esotéricas). Estruturas naturais e nomes claros valem mais que velocidade.
-- Explique brevemente a lógica antes do código.
+The answer will be saved to a text file and copied to the clipboard. Return only the final answer.
 
-Se for uma PERGUNTA (conceito, dúvida teórica, explicação):
-- Responda de forma direta, completa e simples.
-
-Formato: Markdown, em português. NÃO use ferramentas, NÃO leia nem escreva arquivos, NÃO execute comandos: responda apenas com o texto final.
+Rules:
+- Use the `caveman` skill if it is available, to keep the answer short and free of filler.
+- The input can be anything: a question, a programming problem, code, a text, or another kind of request. Handle it in the most direct and useful way.
+- Do not include greetings, preamble, restating the input, explanations about what you are doing, or closing remarks.
+- Do not use tools other than the `caveman` skill. Do not read or write files and do not execute commands. Respond with text only.
+- Use Markdown. Match the language of the input unless the input asks for another language.
+- For programming problems, provide the solution and only the explanation that is needed. Prefer simple, readable, and idiomatic code.
 PROMPT
 
 args=(run --auto --title "clipboard: $slug" --file "$tmp/input.txt")
@@ -86,11 +86,11 @@ timeout "$TIMEOUT" opencode "${args[@]}" >"$tmp/out.md" 2>"$tmp/err.log" </dev/n
 status=$?
 
 if [ "$status" -ne 0 ] || [ ! -s "$tmp/out.md" ]; then
-    wlog "falha opencode (status $status): $(tail -c 300 "$tmp/err.log" 2>/dev/null)"
+    wlog "opencode failed (status $status): $(tail -c 300 "$tmp/err.log" 2>/dev/null)"
     exit 1
 fi
 
-# nome único: slug.txt, slug-2.txt, ...
+# unique name: slug.txt, slug-2.txt, ...
 file="$out_dir/$slug.txt"
 n=2
 while [ -e "$file" ]; do
@@ -98,11 +98,7 @@ while [ -e "$file" ]; do
     n=$((n + 1))
 done
 
-{
-    printf '# %s\n\n---\n\n' "$(printf '%s' "$content" | head -n 100)"
-    cat "$tmp/out.md"
-    printf '\n'
-} >"$file" || exit 1
+cat "$tmp/out.md" >"$file" || exit 1
 
 wl-copy --type text/plain <"$tmp/out.md"
 wlog "ok: $file ($(wc -c <"$tmp/out.md") bytes)"

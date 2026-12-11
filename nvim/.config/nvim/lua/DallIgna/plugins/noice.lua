@@ -13,12 +13,11 @@ return {
 				["cmp.entry.get_documentation"] = true,
 			},
 		},
-		-- Presets
 		presets = {
-			bottom_search = true, -- Search  '/' bottom (classic), command line ':' flowt
-			command_palette = true, -- Command palette for ':' and '/'
-			long_message_to_split = true, -- Long messages go to a split
-			inc_rename = false, -- Inline rename
+			bottom_search = true,
+			command_palette = true,
+			long_message_to_split = true,
+			inc_rename = false,
 		},
 	},
 }

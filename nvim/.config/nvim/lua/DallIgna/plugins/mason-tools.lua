@@ -4,14 +4,12 @@ return {
 	config = function()
 		require("mason-tool-installer").setup({
 			ensure_installed = {
-				-- Formaters (for conform.nvim)
-				"prettier", -- javascript, typescript, html, css, json, markdown
-				"stylua", -- lua
-				"black", -- python
-				"clang-format", -- c, cpp
-				--Liners
-				"eslint", -- javascript, typescript
-				"pylint", -- python
+				"prettier",
+				"stylua",
+				"black",
+				"clang-format",
+				"eslint",
+				"pylint",
 			},
 			auto_update = true,
 			run_on_start = true,

@@ -14,7 +14,6 @@ v4l2loopback-utils
 wl-clip-persist
 tmux
 7zip
-accoxdg-user-dirs-updateuntsservice
 acl
 alsa-card-profiles
 alsa-firmware
@@ -26,14 +25,10 @@ alsa-utils
 amd-ucode
 archlinux-keyring
 argon2
-aria2
 attr
 audit
 autoconf
 automake
-base
-base-devel
-bash
 bash-completion
 bat
 bind
@@ -52,7 +47,6 @@ ca-certificates-utils
 compiler-rt
 containerd
 convertlit
-coreutils
 cpio
 cryptsetup
 curl
@@ -72,7 +66,6 @@ dmenu
 dnssec-anchors
 dooit
 dosfstools
-dracut
 e2fsprogs
 editorconfig-core-c
 efibootmgr
@@ -86,7 +79,6 @@ fakeroot
 fastfetch
 fd
 file
-filesystem
 findutils
 flatseal
 flex
@@ -101,12 +93,10 @@ fzf
 gawk
 gc
 gcc
-gcc-libs
 gdbm
 gettext
 giflib
 glib2
-glibc
 gmp
 gnupg
 gnutls
@@ -116,7 +106,6 @@ gparted
 grep
 grimblast-git
 groff
-grub
 gsettings-desktop-schemas
 gsettings-system-schemas
 gzip
@@ -141,17 +130,12 @@ jansson
 jq
 kbd
 keyutils
-kmod
 krb5
 lapack
 ldb
 less
 licenses
 lilv
-linux
-nvidia-open-dmks
-linux-api-headers
-linux-firmware
 linux-firmware-amdgpu
 linux-firmware-atheros
 linux-firmware-broadcom
@@ -159,7 +143,6 @@ linux-firmware-cirrus
 linux-firmware-intel
 linux-firmware-marvell
 linux-firmware-mediatek
-linux-firmware-nvidia
 linux-firmware-other
 linux-firmware-radeon
 linux-firmware-realtek
@@ -231,9 +214,7 @@ os-prober
 ostree
 overskride-bin
 p11-kit
-pacman
 pacman-contrib
-pacman-mirrorlist
 pacutils
 pam
 pambase
@@ -290,8 +271,6 @@ presage
 print-manager
 procps-ng
 protobuf
-protobuf-c
-psmisc
 protobuf-c
 psmisc
 python
@@ -444,10 +423,7 @@ swaylock-effects-git
 swaync
 awww
 sysfsutils
-systemd
-systemd-libs
 systemd-resolvconf
-systemd-sysvcompat
 taglib
 talloc
 tar
@@ -490,7 +466,6 @@ unzip
 upower
 usb_modeswitch
 usbutils
-util-linux
 util-linux-libs
 v4l-utils
 vapoursynth
@@ -603,3 +578,15 @@ opencode
 hyprshot
 satty
 waybar-weather
+hyprland
+hyprlock
+starship
+atuin
+cliphist
+grim
+playerctl
+noto-fonts
+noto-fonts-emoji
+qt5-wayland
+qt6-wayland
+imagemagick

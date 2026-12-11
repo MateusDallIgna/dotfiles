@@ -77,6 +77,16 @@ cd "$WALLPAPER_PATH" || exit
 CACHE_DIR="/tmp/rofi-wp-cache/$1"
 mkdir -p "$CACHE_DIR"
 
+make_thumb() {
+    if command -v magick >/dev/null 2>&1; then
+        magick "$1" -resize x500 -gravity center -crop 340x500+0+0 +repage "$2"
+    elif command -v convert >/dev/null 2>&1; then
+        convert "$1" -resize x500 -gravity center -crop 340x500+0+0 +repage "$2"
+    else
+        gm convert "$1" -resize x500 -gravity center -crop 340x500+0+0 +repage "$2"
+    fi
+}
+
 for theme in *.jpg *.jpeg *.png *.gif; do
     case "$(file -b --mime-type "$theme")" in
         image/*) ;;
@@ -84,6 +94,6 @@ for theme in *.jpg *.jpeg *.png *.gif; do
     esac
     thumb="$CACHE_DIR/${theme%.*}.png"
     if [ ! -f "$thumb" ] || [ "$theme" -nt "$thumb" ]; then
-        convert "$theme" -resize x500 -gravity center -crop 340x500+0+0 +repage "$thumb" 2>/dev/null
+        make_thumb "$theme" "$thumb" 2>/dev/null
     fi
 done

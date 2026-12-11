@@ -89,7 +89,7 @@ export PATH=$PATH:$HOME/.spicetify
 
 
 # Pi
-export PATH="/home/mateusdall/.pi/agent/bin:$PATH"
+export PATH="$HOME/.pi/agent/bin:$PATH"
 
 export PATH="$HOME/.ghcup/bin:$PATH"
 

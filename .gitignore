@@ -11,3 +11,10 @@ known_hosts.old
 __pycache__/
 node_modules/
 
+# Local secrets and runtime data
+opencode/.config/opencode/service.json
+herdr/.config/herdr/*.log
+herdr/.config/herdr/session.json
+herdr/.config/herdr/release-notes.json
+herdr/.config/herdr/.plugins.lock
+

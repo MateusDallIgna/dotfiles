@@ -6,21 +6,19 @@ return {
 		require("mini.surround").setup({
 			custom_surroundings = nil,
 
-			-- Duration (in ms) of highlight when calling `MiniSurround.highlight()`
 			highlight_duration = 500,
 
-			-- Module mappings. Use `''` (empty string) to disable one.
 			mappings = {
-				add = "<leader>sa", -- Add surrounding in Normal and Visual modes
-				delete = "<leader>sd", -- Delete surrounding
-				find = "<leader>sf", -- Find surrounding (to the right)
-				find_left = "<leader>sF", -- Find surrounding (to the left)
-				highlight = "<leader>sh", -- Highlight surrounding
-				replace = "<leader>sr", -- Replace surrounding
-				update_n_lines = "<leader>sn", -- Update `n_lines`
+				add = "<leader>sa",
+				delete = "<leader>sd",
+				find = "<leader>sf",
+				find_left = "<leader>sF",
+				highlight = "<leader>sh",
+				replace = "<leader>sr",
+				update_n_lines = "<leader>sn",
 
-				suffix_last = "l", -- Suffix to search with "prev" method
-				suffix_next = "n", -- Suffix to search with "next" method
+				suffix_last = "l",
+				suffix_next = "n",
 			},
 
 			n_lines = 20,
